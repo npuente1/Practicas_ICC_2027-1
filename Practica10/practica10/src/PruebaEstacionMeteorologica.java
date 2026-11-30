@@ -2,7 +2,7 @@
  * Pruebas automatizadas para verificar la clase EstacionMeteorologica
  * en la Mini-Practica 10 (Arreglos de Tipos Primitivos).
  *
- * @author ICC 2027-1
+ * @author ICC 2027-
  * @version 1.0
  */
 public class PruebaEstacionMeteorologica {
@@ -111,7 +111,7 @@ public class PruebaEstacionMeteorologica {
 
         // POR HACER (Parte 3.3): Descomenta el siguiente bloque una vez creada Escala.java
         // y sobrecargado el metodo calcularPromedio(Escala):
-        /*
+        
         verificar("calcularPromedio(Escala.CELSIUS) devuelve 19.8",
                   Math.abs(estCU.calcularPromedio(Escala.CELSIUS) - 19.8) < 1e-9,
                   "Obtenido: " + estCU.calcularPromedio(Escala.CELSIUS));
@@ -119,7 +119,6 @@ public class PruebaEstacionMeteorologica {
         verificar("calcularPromedio(Escala.FAHRENHEIT) devuelve 67.64",
                   Math.abs(estCU.calcularPromedio(Escala.FAHRENHEIT) - 67.64) < 1e-9,
                   "Esperado: 67.64, Obtenido: " + estCU.calcularPromedio(Escala.FAHRENHEIT));
-        */
 
         // ---------------------------------------------------------------------
         // 4. Retos (Primera Helada y Mayor Cambio Consecutivo)
@@ -178,6 +177,19 @@ public class PruebaEstacionMeteorologica {
         // POR HACER (5.2): Crea una EstacionMeteorologica con tu primer apellido,
         // registra al menos 5 temperaturas (incluyendo al menos una negativa),
         // e imprime su resumen toString() y su promedio en Celsius y Fahrenheit.
+        EstacionMeteorologica pruebaPersonalizada = new EstacionMeteorologica("Bustos", 5);
+        
+        pruebaPersonalizada.registrarTemperatura(0, 13.0);
+        pruebaPersonalizada.registrarTemperatura(1, 1.8);
+        pruebaPersonalizada.registrarTemperatura(2, -12.0);
+        pruebaPersonalizada.registrarTemperatura(3, 99.0);
+        pruebaPersonalizada.registrarTemperatura(4, 5.0);
+
+        System.out.println(pruebaPersonalizada.toString());
+        System.out.println("Promedio en Celsius: " + pruebaPersonalizada.calcularPromedio() + " C");
+        System.out.println("Promedio en Fahrenheit: " 
+            + EstacionMeteorologica.convertirAFahrenheit(pruebaPersonalizada.calcularPromedio()) + " F"
+        );
     }
 
     private static void verificar(String descripcion, boolean condicion, String detalle) {
